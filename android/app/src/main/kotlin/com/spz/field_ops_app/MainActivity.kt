@@ -1,4 +1,4 @@
-package com.example.field_ops_app
+package com.spz.field_ops_app
 
 import io.flutter.embedding.android.FlutterActivity
 
