@@ -1,4 +1,4 @@
-# SPowerZ Field (field_ops_app)
+# SPZ FS (field_ops_app)
 
 Flutter mobile app for field operations: tickets, approvals, assignment and NCR workflows.
 
@@ -6,11 +6,13 @@ Flutter mobile app for field operations: tickets, approvals, assignment and NCR 
 
 ```
 flutter pub get
+adb reverse tcp:4000 tcp:4000   # phone's localhost:4000 -> this computer's port 4000
 flutter run
 ```
 
-The app always talks to `https://dashboard.spowerz.io/api` (set in
-`lib/core/network/api_config.dart`). Cleartext HTTP is disabled in all builds.
+Debug builds use the local backend at `http://localhost:4000`; release builds use
+`https://dashboard.spowerz.io/api` (see `lib/core/network/api_config.dart`).
+Plain HTTP is allowed in debug builds only. Re-run `adb reverse` after reconnecting the phone.
 
 ## Release build
 
